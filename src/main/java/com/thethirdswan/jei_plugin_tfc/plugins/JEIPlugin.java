@@ -40,27 +40,15 @@ public class JEIPlugin implements IModPlugin {
         registration.addRecipeCategories(
                 new SluicingCategory()
         );
-//        SluicingRegistry.getInstance().clear();
     }
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
         runtime = jeiRuntime;
-        addSluicing();
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(SLUICING_TYPE, SluicingRegistry.getInstance().getEntries());
-    }
-
-    public static void addSluicing() {
-        if (runtime != null) {
-            runtime.getIngredientManager().getAllItemStacks().forEach(stack -> {
-                if (Deposit.get(stack) != null) {
-                    SluicingRegistry.getInstance().registerSluicingEntry(new SluicingEntry(stack));
-                }
-            });
-        }
     }
 }

@@ -1,3 +1,5 @@
 {
-  "jei_plugin_tfc.category.sluicing": "Sluicing"
+  "jei_plugin_tfc.category.sluicing": "Sluicing and Panning",
+  "jei_plugin_tfc.category.sluicing.drop_rate": "%s chance%s",
+  "jei_plugin_tfc.category.sluicing.sluicing_only": "Items can only be sluiced!"
 }

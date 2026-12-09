@@ -10,7 +10,10 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.wood.Wood;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.item.BlockItem;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -45,11 +48,23 @@ public class SluicingCategory implements IRecipeCategory<SluicingEntry> {
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, SluicingEntry recipe, IFocusGroup focuses) {
-        builder.addInputSlot().addItemStack(recipe.getSource());
+        builder.addInputSlot().addItemStack(recipe.getSource()).setStandardSlotBackground().addRichTooltipCallback(((recipeSlotView, tooltip) -> {
+            if (!(recipe.getSource().getItem() instanceof BlockItem)) {
+                tooltip.add(Component.translatable("jei_plugin_tfc.category.sluicing.sluicing_only").withStyle(ChatFormatting.GOLD));
+            }
+        }));
         List<LootDrop> drops = getLootTableDrops(recipe.getLootTable());
         for (int i = 0; i < drops.size(); i++) {
 //            TODO adjust output slot placement
-            builder.addOutputSlot(32 + (32 * i), 32).addItemStack(drops.get(i).getDrop());
+            int finalI = i;
+            LootDrop current = drops.get(finalI);
+            builder
+                    .addOutputSlot(16, 16 + (16 * i))
+                    .addItemStack(current.getDrop())
+                    .setStandardSlotBackground()
+                    .addRichTooltipCallback((recipeSlotView, tooltipBuilder) -> tooltipBuilder.add(
+                            Component.translatable("jei_plugin_tfc.category.sluicing.drop_rate", current.getDropRate(), current.isSluicingOnly() ? ", sluicing-exclusive rate" : "").withStyle(ChatFormatting.GOLD))
+                    );
         }
     }
 }

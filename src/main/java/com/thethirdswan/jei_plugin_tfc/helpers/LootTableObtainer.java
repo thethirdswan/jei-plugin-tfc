@@ -36,10 +36,7 @@ public class LootTableObtainer {
         getLootTablePools(table).forEach(pool -> {
             pool.entries.stream()
                     .filter(poolEntry -> poolEntry instanceof LootItem).map(itemEntry -> (LootItem) itemEntry)
-                    .map(itemEntry -> {
-                        JEIPluginTFC.LOGGER.info("item: {}", itemEntry.item.value());
-                        return new LootDrop(itemEntry.item.value().getDefaultInstance(), itemEntry.conditions, itemEntry.functions);
-                    })
+                    .map(itemEntry -> new LootDrop(itemEntry.item.value().getDefaultInstance(), itemEntry.conditions, itemEntry.functions))
                     .forEach(drops::add);
             pool.entries.stream()
                     .filter(poolEntry -> poolEntry instanceof AlternativesEntry).map(itemEntry -> (AlternativesEntry) itemEntry)
