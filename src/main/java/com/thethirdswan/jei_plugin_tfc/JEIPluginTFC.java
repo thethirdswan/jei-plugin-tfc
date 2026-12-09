@@ -1,6 +1,10 @@
 package com.thethirdswan.jei_plugin_tfc;
 
+import com.thethirdswan.jei_plugin_tfc.entries.SluicingEntry;
+import com.thethirdswan.jei_plugin_tfc.helpers.DimensionHelper;
 import com.thethirdswan.jei_plugin_tfc.registries.SluicingRegistry;
+import net.dries007.tfc.util.data.Deposit;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import org.slf4j.Logger;
 
@@ -58,12 +62,17 @@ public class JEIPluginTFC {
     public void onServerStarting(ServerStartingEvent event) {
         // Do something when the server starts
         LOGGER.info("HELLO from server starting");
+        BuiltInRegistries.ITEM.forEach(item -> {
+            if (Deposit.get(item.getDefaultInstance()) != null) {
+                SluicingRegistry.getInstance().registerSluicingEntry(new SluicingEntry(item.getDefaultInstance()));
+            }
+        });
     }
 
     @SubscribeEvent
     public void onLevelUnload(LevelEvent.Unload event) {
         if (event.getLevel().isClientSide()) {
-//            SluicingRegistry.getInstance().clearEntries();
+            SluicingRegistry.getInstance().clear();
         }
     }
 }
