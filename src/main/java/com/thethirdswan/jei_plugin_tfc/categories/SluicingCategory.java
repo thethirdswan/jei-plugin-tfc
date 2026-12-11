@@ -1,5 +1,6 @@
 package com.thethirdswan.jei_plugin_tfc.categories;
 
+import com.thethirdswan.jei_plugin_tfc.JEIPluginTFC;
 import com.thethirdswan.jei_plugin_tfc.entries.SluicingEntry;
 import com.thethirdswan.jei_plugin_tfc.helpers.LootDrop;
 import com.thethirdswan.jei_plugin_tfc.plugins.JEIPlugin;
@@ -55,6 +56,7 @@ public class SluicingCategory implements IRecipeCategory<SluicingEntry> {
         }));
         List<LootDrop> drops = getLootTableDrops(recipe.getLootTable());
         if (drops.isEmpty()) {
+            JEIPluginTFC.LOGGER.warn("Sluicing loot table of {} is broken!", recipe.getSource().getDisplayName().getString());
             builder.addOutputSlot(72, 48).setStandardSlotBackground().addItemStack(Blocks.BARRIER.asItem().getDefaultInstance()).addRichTooltipCallback(((recipeSlotView, tooltip) -> {
                 tooltip.add(Component.translatable("jei_plugin_tfc.category.sluicing.broken_loot_table").withStyle(ChatFormatting.RED));
             }));
