@@ -1,5 +1,6 @@
 {
   "jei_plugin_tfc.category.sluicing": "Sluicing and Panning",
   "jei_plugin_tfc.category.sluicing.drop_rate": "%s chance%s",
-  "jei_plugin_tfc.category.sluicing.sluicing_only": "Items can only be sluiced!"
+  "jei_plugin_tfc.category.sluicing.sluicing_only": "Items can only be sluiced!",
+  "jei_plugin_tfc.category.sluicing.broken_loot_table": "Loot table definition is either broken or empty! Check logs for more detail."
 }

@@ -1,6 +1,5 @@
 package com.thethirdswan.jei_plugin_tfc;
 
-import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -24,8 +23,6 @@ public class JEIPluginTFCClient {
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-        // Some client setup code
-        JEIPluginTFC.LOGGER.info("HELLO FROM CLIENT SETUP");
-        JEIPluginTFC.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+
     }
 }

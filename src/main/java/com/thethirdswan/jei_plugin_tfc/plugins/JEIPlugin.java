@@ -8,10 +8,13 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IJeiHelpers;
 import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
-import net.dries007.tfc.util.data.Deposit;
+import net.dries007.tfc.common.blocks.TFCBlocks;
+import net.dries007.tfc.common.blocks.wood.Wood;
+import net.dries007.tfc.common.items.TFCItems;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.HashMap;
@@ -29,9 +32,20 @@ public class JEIPlugin implements IModPlugin {
     static {
         TYPES.put(SLUICING, SLUICING_TYPE);
     }
+
     @Override
     public ResourceLocation getPluginUid() {
         return ResourceLocation.fromNamespaceAndPath(JEIPluginTFC.MODID, "tfc");
+    }
+
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(SLUICING_TYPE, consumer -> {
+            consumer.addItemStack(TFCItems.EMPTY_PAN.asItem().getDefaultInstance());
+            TFCBlocks.WOODS.values().forEach(blockTypeMap -> {
+                consumer.addItemStack(blockTypeMap.get(Wood.BlockType.SLUICE).asItem().getDefaultInstance());
+            });
+        });
     }
 
     @Override

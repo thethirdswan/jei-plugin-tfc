@@ -1,6 +1,5 @@
 package com.thethirdswan.jei_plugin_tfc.helpers;
 
-import com.thethirdswan.jei_plugin_tfc.JEIPluginTFC;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.ReloadableServerRegistries;

@@ -12,8 +12,8 @@ import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.wood.Wood;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -38,7 +38,7 @@ public class SluicingCategory implements IRecipeCategory<SluicingEntry> {
 
     @Override
     public int getWidth() {
-        return 80;
+        return 160;
     }
 
     @Override
@@ -54,16 +54,24 @@ public class SluicingCategory implements IRecipeCategory<SluicingEntry> {
             }
         }));
         List<LootDrop> drops = getLootTableDrops(recipe.getLootTable());
+        if (drops.isEmpty()) {
+            builder.addOutputSlot(72, 48).setStandardSlotBackground().addItemStack(Blocks.BARRIER.asItem().getDefaultInstance()).addRichTooltipCallback(((recipeSlotView, tooltip) -> {
+                tooltip.add(Component.translatable("jei_plugin_tfc.category.sluicing.broken_loot_table").withStyle(ChatFormatting.RED));
+            }));
+        }
         for (int i = 0; i < drops.size(); i++) {
-//            TODO adjust output slot placement
-            int finalI = i;
-            LootDrop current = drops.get(finalI);
+            int j = 0;
+            if (i >= 7) {
+                i = 0;
+                j += 1;
+            }
+            LootDrop current = drops.get(i);
             builder
-                    .addOutputSlot(16, 16 + (16 * i))
+                    .addOutputSlot(19 + (18 * i), 48 + (18 * j))
                     .addItemStack(current.getDrop())
                     .setStandardSlotBackground()
                     .addRichTooltipCallback((recipeSlotView, tooltipBuilder) -> tooltipBuilder.add(
-                            Component.translatable("jei_plugin_tfc.category.sluicing.drop_rate", current.getDropRate(), current.isSluicingOnly() ? ", sluicing-exclusive rate" : "").withStyle(ChatFormatting.GOLD))
+                            Component.translatable("jei_plugin_tfc.category.sluicing.drop_rate", current.getDropRate() + "%", current.isSluicingOnly() ? ", sluicing-exclusive rate" : "").withStyle(ChatFormatting.GOLD))
                     );
         }
     }
